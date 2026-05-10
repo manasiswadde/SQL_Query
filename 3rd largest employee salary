@@ -1,0 +1,16 @@
+// print the 3rd largest employee salary 
+
+-- create table employee(id int,name varchar,salary double);
+
+ --insert into employee(id,name,salary) values(1,"manasi",20010);
+
+ -- insert into employee(id,name,salary) values(2,"manasi",20010);
+  --insert into employee(id,name,salary) values(3,"aish",5000);
+  --insert into employee(id,name,salary) values(4,"swapnil",25000); 
+ --insert into employee(id,name,salary) values(5,"mahesh",36500);
+ -- insert into employee(id,name,salary) values(6,"sujata",40000);
+
+select salary from (select salary, DENSE_RANK() OVER (order by salary desc) AS rank from employee)t where rank=3;
+
+output:
+25000
